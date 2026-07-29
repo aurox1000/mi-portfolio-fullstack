@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -r git@github.com:aurox1000/mi-portfolio-fullstack.git"
+    "deploy": "gh-pages -d dist -r https://aurox1000@github.com/aurox1000/mi-portfolio-fullstack.git"
   },
   "homepage": "https://aurox1000.github.io/mi-portfolio-fullstack",
   "dependencies": {

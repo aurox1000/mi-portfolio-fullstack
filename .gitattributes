@@ -1,0 +1,18 @@
+# Normaliza todo a LF dentro del repositorio.
+# "text=auto" = Git detecta qué archivos son texto y cuáles binarios.
+# "eol=lf"    = fuerza LF en el working copy, en cualquier SO.
+* text=auto eol=lf
+
+# Archivos que SÍ deben conservar CRLF (scripts de Windows los necesitan)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binarios: que Git no toque nada
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg text
+*.ico binary
+*.woff binary
+*.woff2 binary
