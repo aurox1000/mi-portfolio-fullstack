@@ -1,114 +1,94 @@
 @import "tailwindcss";
 
 
+/* Redefine el significado de "dark:" en Tailwind 4.
+   Por defecto es @media (prefers-color-scheme: dark) → el tema del SO.
+   Con esto pasa a ser: "cuando exista un ancestro con clase .dark". */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens: Tailwind genera una clase por cada uno.
+   --color-bg → bg-bg, text-bg, border-bg... */
+@theme inline {
+  --color-surface-hover: var(--surface-hover);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-code: var(--code);
+    --color-surface: var(--surface);           /* fondo de las tarjetas */
+  --color-border: var(--border);
+  --color-fg-soft: var(--fg-soft);           /* subtítulos */
+  --color-faint: var(--faint);               /* iconos apagados */
+  --color-dim: var(--dim);                   /* footer */
+  --color-accent-light: var(--accent-light); /* logo, iconos violeta */
+  --color-accent-pale: var(--accent-pale);   /* texto de badges violeta */
+  --color-accent-bg: var(--accent-bg);       /* fondo de badges violeta */
+  --color-accent-border: var(--accent-border);
+  --color-code-pale: var(--code-pale);       /* texto de badges verdes */
+  --color-code-bg: var(--code-bg);
+  --color-code-border: var(--code-border);
+
+
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+}
+/* Tema claro: provisional, para que no quede negro sobre negro.
+   Los valores buenos los ponemos en el Paso 3b */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --bg: #faf9f7;
+  --fg: #1a1a20;
+  --muted: #6e6d66;
+  --accent: #5d54c4;
+  --code: #16755a;
+    --surface: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --fg-soft: #55544e;
+  --faint: #8b8a82;
+  --dim: #a8a79e;
+  --accent-light: #4f47ad;
+  --accent-pale: #3d3689;
+  --accent-bg: rgba(93, 84, 196, 0.08);
+  --accent-border: rgba(93, 84, 196, 0.25);
+  --code-pale: #0f5c46;
+  --code-bg: rgba(22, 117, 90, 0.08);
+  --code-border: rgba(22, 117, 90, 0.25);
+  --surface-hover: #f4f3f0;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Tema oscuro: los valores exactos de tu diseño */
+.dark {
+  --bg: #0a0a0f;
+  --fg: #f4f4f8;
+  --muted: #888780;      /* gris CÁLIDO, tira a oliva. No es un gris neutro */
+  --accent: #7f77dd;
+  --code: #5dcaa5;
+  --surface: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --fg-soft: #b4b2a9;
+  --faint: #5f5e5a;
+  --dim: #444441;
+  --accent-light: #afa9ec;
+  --accent-pale: #cecbf6;
+  --accent-bg: rgba(127, 119, 221, 0.12);
+  --accent-border: rgba(127, 119, 221, 0.3);
+  --code-pale: #9fe1cb;
+  --code-bg: rgba(93, 202, 165, 0.1);
+  --code-border: rgba(93, 202, 165, 0.3);
+  --surface-hover: rgba(255, 255, 255, 0.06);
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+
+
+
 
 body {
   margin: 0;
+  background: var(--bg);/* el fondo del tema, para toda la página */
+  color: var(--fg);
 }
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Evita el destello blanco al recargar en tema oscuro */
+html {
+  background: var(--bg);
 }

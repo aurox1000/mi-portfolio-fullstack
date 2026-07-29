@@ -1,20 +1,55 @@
+import { useState } from "react";
+import { projects } from "../data/Project";
+import ProjectCard from "../components/ProjectCard";
+
+// Cada filtro sabe qué tecnologías le corresponden.
+// "todos" con array vacío = no filtra nada.
+const filters = [
+  { label: "todos", tech: [] as string[] },
+  { label: "C# / Blazor", tech: ["C#", "Blazor"] },
+  { label: "Laravel", tech: ["Laravel"] },
+  { label: "React", tech: ["React"] },
+  { label: "Django", tech: ["Django"] },
+  { label: "Flutter", tech: ["Flutter"] },
+];
+
 export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState("todos");
+
   return (
-    <section className="min-h-screen bg-gray-100 dark:bg-[#0f0f1a] text-gray-900 dark:text-gray-200 p-12 transition-colors duration-500">
-      <h1 className="text-4xl font-bold text-center mb-12 text-indigo-600 dark:text-indigo-400">
-        Mis Proyectos
+    <section className="px-7 pt-8 pb-10">
+      <p className="font-mono text-[13px] tracking-[1px] text-accent mb-2">
+        &gt; mis proyectos
+      </p>
+
+      <h1 className="text-[32px] font-medium text-fg tracking-[-0.5px] mb-1.5">
+        Portafolio de trabajo<span className="text-accent">.</span>
       </h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div className="bg-white/40 dark:bg-white/10 backdrop-blur-md p-6 rounded-xl border border-gray-300 dark:border-gray-700 hover:border-indigo-500 transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
-          <h2 className="text-xl font-bold text-indigo-600 dark:text-indigo-400">Proyecto Ejemplo</h2>
-          <p className="mt-2 text-gray-700 dark:text-gray-300">
-            Aplicación web moderna con React y Tailwind, diseñada para mostrar tu experiencia profesional.
-          </p>
-          <a href="#" className="mt-4 inline-block text-pink-500 hover:underline">
-            Ver más →
-          </a>
-        </div>
+      <p className="text-sm text-muted mb-5.5">
+        {projects.length} proyectos full stack cubriendo backend, frontend y móvil.
+      </p>
+
+      <div className="flex gap-2 flex-wrap mb-6">
+        {filters.map((filter) => (
+          <button
+            key={filter.label}
+            onClick={() => setActiveFilter(filter.label)}
+            className={`font-mono text-xs rounded-md px-3.25 py-1.5 transition-colors ${
+              activeFilter === filter.label
+                ? "text-white bg-accent"
+                : "text-fg-soft bg-surface border border-border hover:bg-surface-hover"
+            }`}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} variant="banner" />
+        ))}
       </div>
     </section>
   );

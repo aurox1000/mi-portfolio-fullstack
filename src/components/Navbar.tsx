@@ -1,5 +1,14 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import {IconMoon, IconSun} from "@tabler/icons-react";
+
+
+
+const links = [
+              {to: "/", label: "Inicio", end: true},
+              {to: "/projects", label: "Proyectos"},
+              {to: "/about", label: "Sobre mí"}, 
+            ];
 
 export default function Navbar() {
   const [darkMode, setDarkMode] = useState(false);
@@ -12,31 +21,39 @@ export default function Navbar() {
     }
   }, [darkMode]);
 
-  return (
-   <nav className="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 dark:from-gray-900 dark:via-gray-800 dark:to-black transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-extrabold text-white tracking-wide">
-          Vicente Cortes
-        </h1>
+    return (
+    <nav className="flex items-center justify-between px-7 py-4 border-b border-border backdrop-blur-md">
+      {/* Las llaves convierten "</>" en texto plano.
+          Sin ellas, JSX intentaría leerlo como una etiqueta y rompería. */}
+      <span className="font-mono text-[13px] tracking-[1px] text-accent-light">
+        {"</> aurox1000"}
+      </span>
 
-        <div className="space-x-8 hidden md:flex">
-          <Link to="/" className="text-white hover:text-yellow-300 transition-colors">
-            Home
-          </Link>
-          <Link to="/projects" className="text-white hover:text-yellow-300 transition-colors">
-            Projects
-          </Link>
-          <Link to="/about" className="text-white hover:text-yellow-300 transition-colors">
-            About
-          </Link>
-        </div>
+      <div className="flex items-center gap-5.5 font-mono text-xs">
+        {/* .map() transforma cada dato en un elemento JSX.
+            3 objetos entran → 3 <NavLink> salen. */}
+        {links.map((link) => (
+          <NavLink
+            key={link.to}            
+            to={link.to}
+            end={link.end}
+            className={({ isActive }) =>
+              isActive
+                ? "text-fg"
+                : "text-muted hover:text-fg-soft transition-colors"
+            }
+          >
+            {link.label}
+          </NavLink>
+        ))}
 
-        {/* Botón modo oscuro */}
         <button
           onClick={() => setDarkMode(!darkMode)}
-          className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-gray-400 text-white px-4 py-2 rounded-lg hover:bg-white/20 transition-all duration-300"
+          aria-label={darkMode ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
+          className="size-7.5 rounded-lg bg-surface border border-border text-accent-light inline-flex items-center justify-center hover:bg-surface-hover transition-colors"
         >
-          {darkMode ? "☀️ Claro" : "🌙 Oscuro"}
+          {/* Ternario: sol cuando ya está oscuro, luna cuando está claro */}
+          {darkMode ? <IconSun size={16} /> : <IconMoon size={16} />}
         </button>
       </div>
     </nav>

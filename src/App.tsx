@@ -8,17 +8,24 @@ import Footer from "./components/Footer";
 function App() {
   return (
     <Router>
-      <Navbar />
-      <main className="min-h-screen bg-gray-50">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-        </Routes>
-      </main>
-      <Footer />
+      {/* El contenedor ocupa la pantalla y organiza en columna */}
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+
+        {/* flex-1: "crece para ocupar el espacio que sobre" */}
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/about" element={<About />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
     </Router>
   );
 }
+
 
 export default App;
