@@ -30,13 +30,16 @@ export default function Home() {
         >
           Ver Proyectos
         </Link>
+        {/* TODO: descomentar cuando exista src/assets/cv.pdf
+            Requiere tambien: import cvUrl from "../assets/cv.pdf";
         <a
-          href="/cv.pdf"
-          download
+          href={cvUrl}
+          download="CV-Vicente-Cortes.pdf"
           className="inline-block bg-surface border border-dim text-fg rounded-lg px-5.5 py-2.75 text-sm font-medium hover:bg-surface-hover transition-colors"
         >
           Descargar CV
         </a>
+        */}
       </div>
       <div className="px-7 pb-4 mt-10">
         <p className="font-mono text-xs text-code mb-3.5">// stack principal</p>

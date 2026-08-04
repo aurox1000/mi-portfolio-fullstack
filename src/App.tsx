@@ -7,7 +7,7 @@ import Footer from "./components/Footer";
 
 function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       {/* El contenedor ocupa la pantalla y organiza en columna */}
       <div className="min-h-screen flex flex-col">
         <Navbar />
@@ -26,6 +26,5 @@ function App() {
     </Router>
   );
 }
-
 
 export default App;
