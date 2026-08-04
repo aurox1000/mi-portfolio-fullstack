@@ -11,10 +11,18 @@ const filters = [
   { label: "React", tech: ["React"] },
   { label: "Django", tech: ["Django"] },
   { label: "Flutter", tech: ["Flutter"] },
+  { label: "Go", tech: ["Go"] },
 ];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("todos");
+  const active = filters.find((f) => f.label === activeFilter);
+
+  // Estado derivado: se recalcula en cada render, no se guarda en useState
+  const visibleProjects =
+    active && active.tech.length > 0
+      ? projects.filter((p) => p.tech.some((t) => active.tech.includes(t)))
+      : projects;
 
   return (
     <section className="px-7 pt-8 pb-10">
@@ -27,7 +35,8 @@ export default function Projects() {
       </h1>
 
       <p className="text-sm text-muted mb-5.5">
-        {projects.length} proyectos full stack cubriendo backend, frontend y móvil.
+        {visibleProjects.length} proyectos full stack cubriendo backend,
+        frontend y móvil.
       </p>
 
       <div className="flex gap-2 flex-wrap mb-6">
@@ -47,10 +56,13 @@ export default function Projects() {
       </div>
 
       <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
-        {projects.map((project) => (
+        {visibleProjects.map((project) => (
           <ProjectCard key={project.id} project={project} variant="banner" />
         ))}
       </div>
+      {visibleProjects.length === 0 && <p className="text-sm text-muted"> 
+        No hay projectos con eso filtro todavia.
+        </p>}
     </section>
   );
 }
