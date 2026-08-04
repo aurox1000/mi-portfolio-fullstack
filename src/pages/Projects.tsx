@@ -60,9 +60,11 @@ export default function Projects() {
           <ProjectCard key={project.id} project={project} variant="banner" />
         ))}
       </div>
-      {visibleProjects.length === 0 && <p className="text-sm text-muted"> 
-        No hay projectos con eso filtro todavia.
-        </p>}
+      {visibleProjects.length === 0 && (
+        <p className="text-sm text-muted">
+          No hay proyectos con eso filtro todavia.
+        </p>
+      )}
     </section>
   );
 }
