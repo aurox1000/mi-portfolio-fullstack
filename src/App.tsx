@@ -13,7 +13,7 @@ function App() {
         <Navbar />
 
         {/* flex-1: "crece para ocupar el espacio que sobre" */}
-        <main className="flex-1">
+        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-7">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
