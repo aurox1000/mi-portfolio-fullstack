@@ -1,27 +1,5 @@
-import {
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconBrandWhatsapp,
-} from "@tabler/icons-react";
+import { socials } from "../../data/socials";
 import Container from "./Container";
-
-const socials = [
-  {
-    href: "https://github.com/aurox1000",
-    label: "GitHub",
-    Icon: IconBrandGithub,
-  },
-  {
-    href: "https://www.linkedin.com/in/vicente-cortes-dev",
-    label: "LinkedIn",
-    Icon: IconBrandLinkedin,
-  },
-  {
-    href: "https://wa.me/522217041087",
-    label: "WhatsApp",
-    Icon: IconBrandWhatsapp,
-  },
-];
 
 export default function Footer() {
   return (
