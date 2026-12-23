@@ -73,6 +73,7 @@
   --code-pale: #0b5c44;
   --code-bg: rgba(15, 122, 90, 0.08);
   --code-border: rgba(15, 122, 90, 0.25);
+  color-scheme: light; 
 }
 /* Tema oscuro */
 .dark {
@@ -95,6 +96,7 @@
   --code-pale: #9fe1cb;
   --code-bg: rgba(93, 202, 165, 0.1);
   --code-border: rgba(93, 202, 165, 0.3);
+  color-scheme: dark; 
 }
 
 
