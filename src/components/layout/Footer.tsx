@@ -3,6 +3,7 @@ import {
   IconBrandLinkedin,
   IconBrandWhatsapp,
 } from "@tabler/icons-react";
+import Container from "./Container";
 
 const socials = [
   {
@@ -24,25 +25,27 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="flex items-center justify-between px-7 py-6 border-t border-border">
-      <span className="font-mono text-[11px] text-dim">
-        © {new Date().getFullYear()} · construido con React + TS
-      </span>
+    <footer className="border-t border-border">
+      <Container className="flex items-center justify-between py-6">
+        <span className="font-mono text-label text-muted">
+          © {new Date().getFullYear()} Vicente Cortes
+        </span>
 
-      <div className="flex gap-3.5 text-faint">
-        {socials.map(({ href, label, Icon }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-            className="hover:text-accent-light transition-colors"
-          >
-            <Icon size={17} />
-          </a>
-        ))}
-      </div>
+        <div className="-mr-2.5 flex gap-1 text-muted">
+          {socials.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="inline-flex size-9 items-center justify-center rounded-lg hover:text-accent-light transition-colors"
+            >
+              <Icon size={17} />
+            </a>
+          ))}
+        </div>
+      </Container>
     </footer>
   );
 }
