@@ -38,7 +38,7 @@ export default function Home() {
       <div className="flex gap-3 mt-7">
         <Link
           to="/projects"
-          className="inline-block bg-accent text-white rounded-lg px-5.5 py-2.75 text-sm font-medium hover:opacity-90 transition-opacity"
+          className="inline-block bg-accent text-on-accent rounded-lg px-5.5 py-2.75 text-sm font-medium hover:opacity-90 transition-opacity"
         >
           Ver Proyectos
         </Link>

@@ -27,8 +27,11 @@
   --color-code-pale: var(--code-pale);       /* texto de badges verdes */
   --color-code-bg: var(--code-bg);
   --color-code-border: var(--code-border);
+  --color-on-accent: var(--on-accent);
 
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+   /* Tipografía: Martian Mono para títulos, terminal y UI; Plex para leer */
+  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
    /* Tipografía — escala del sistema de diseño */
   --text-display: clamp(2.5rem, 2rem + 3vw, 3.75rem);
   --text-display--line-height: 1.05;
@@ -50,53 +53,49 @@
   --text-label: 0.8125rem;
 
 }
-/* Tema claro: provisional, para que no quede negro sobre negro.
-   Los valores buenos los ponemos en el Paso 3b */
 :root {
-  --bg: #faf9f7;
-  --fg: #1a1a20;
-  --muted: #6e6d66;
-  --accent: #5d54c4;
-  --code: #16755a;
-    --surface: #ffffff;
-  --border: rgba(0, 0, 0, 0.1);
-  --fg-soft: #55544e;
-  --faint: #8b8a82;
-  --dim: #a8a79e;
-  --accent-light: #4f47ad;
-  --accent-pale: #3d3689;
-  --accent-bg: rgba(93, 84, 196, 0.08);
-  --accent-border: rgba(93, 84, 196, 0.25);
-  --code-pale: #0f5c46;
-  --code-bg: rgba(22, 117, 90, 0.08);
-  --code-border: rgba(22, 117, 90, 0.25);
-  --surface-hover: #f4f3f0;
-
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-hover: #efeff4;
+  --border: #dedde6;
+  --fg: #0c0b12;
+  --fg-soft: #3d3b4a;
+  --muted: #5f5d6e;
+  --faint: #8b899a;
+  --dim: #6f6d7e;
+  --accent: #5a48e0;      /* más oscuro que en tema oscuro: si no, no contrasta sobre blanco */
+  --accent-light: #4a39c9;
+  --accent-pale: #34289a;
+  --accent-bg: rgba(90, 72, 224, 0.08);
+  --accent-border: rgba(90, 72, 224, 0.25);
+  --on-accent: #ffffff;
+  --code: #0f7a5a;
+  --code-pale: #0b5c44;
+  --code-bg: rgba(15, 122, 90, 0.08);
+  --code-border: rgba(15, 122, 90, 0.25);
 }
-
-/* Tema oscuro: los valores exactos de tu diseño */
+/* Tema oscuro */
 .dark {
-  --bg: #0a0a0f;
-  --fg: #f4f4f8;
-  --muted: #888780;      /* gris CÁLIDO, tira a oliva. No es un gris neutro */
-  --accent: #7f77dd;
-  --code: #5dcaa5;
-  --surface: rgba(255, 255, 255, 0.03);
-  --border: rgba(255, 255, 255, 0.08);
-  --fg-soft: #b4b2a9;
-  --faint: #5f5e5a;
-  --dim: #444441;
-  --accent-light: #afa9ec;
-  --accent-pale: #cecbf6;
-  --accent-bg: rgba(127, 119, 221, 0.12);
-  --accent-border: rgba(127, 119, 221, 0.3);
+  --bg: #000000;          /* Vacío: negro puro */
+  --surface: #121118;     /* Grafito */
+  --surface-hover: #1b1a23;
+  --border: #25232e;      /* Línea */
+  --fg: #ecebf3;          /* Señal */
+  --fg-soft: #b9b7c6;
+  --muted: #8a8899;       /* Niebla: gris FRÍO */
+  --faint: #5e5c6b;
+  --dim: #6b6979;
+  --accent: #8b7cff;      /* Plasma: el único acento */
+  --accent-light: #a99fff;
+  --accent-pale: #d4cfff;
+  --accent-bg: rgba(139, 124, 255, 0.12);
+  --accent-border: rgba(139, 124, 255, 0.32);
+  --on-accent: #000000;
+  --code: #5dcaa5;        /* Verde: SOLO para "en línea" */
   --code-pale: #9fe1cb;
   --code-bg: rgba(93, 202, 165, 0.1);
   --code-border: rgba(93, 202, 165, 0.3);
-  --surface-hover: rgba(255, 255, 255, 0.06);
-
 }
-
 
 
 

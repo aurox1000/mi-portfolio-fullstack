@@ -57,7 +57,7 @@ export default function Projects() {
               aria-pressed={isActive}
               className={`font-mono text-xs rounded-md px-3.25 py-1.5 transition-colors ${
                 isActive
-                  ? "text-white bg-accent"
+                  ? "text-on-accent bg-accent"
                   : "text-fg-soft bg-surface border border-border hover:bg-surface-hover"
               }`}
             >
