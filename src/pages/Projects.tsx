@@ -42,37 +42,52 @@ export default function Projects() {
         móvil.
       </p>
 
-      <div className="flex gap-2 flex-wrap mb-6">
-        {filters.map((filter) => (
-          <button
-            key={filter.label}
-            onClick={() => setActiveFilter(filter.label)}
-            className={`font-mono text-xs rounded-md px-3.25 py-1.5 transition-colors ${
-              activeFilter === filter.label
-                ? "text-white bg-accent"
-                : "text-fg-soft bg-surface border border-border hover:bg-surface-hover"
-            }`}
-          >
-            {filter.label}
-          </button>
-        ))}
+      <div
+        role="group"
+        aria-label="Filtrar por tecnología"
+        className="flex gap-2 flex-wrap mb-6"
+      >
+        {filters.map((filter) => {
+          const isActive = activeFilter === filter.label;
+          return (
+            <button
+              key={filter.label}
+              type="button"
+              onClick={() => setActiveFilter(filter.label)}
+              aria-pressed={isActive}
+              className={`font-mono text-xs rounded-md px-3.25 py-1.5 transition-colors ${
+                isActive
+                  ? "text-white bg-accent"
+                  : "text-fg-soft bg-surface border border-border hover:bg-surface-hover"
+              }`}
+            >
+              {filter.label}
+            </button>
+          );
+        })}
       </div>
-      {/*Contador: solo si hay un filtro elegido y ese filtro tiene resultados */}
-      {activeFilter !== "todos" && total > 0 && (
-        <p className="text-small text-muted mb-4">
-          {total} {etiquetaProyecto} con {activeFilter}
-        </p>
-      )}
+      <div aria-live="polite">
+        {/*Contador: solo si hay un filtro elegido y ese filtro tiene resultados */}
+        {activeFilter !== "todos" && total > 0 && (
+          <p className="text-small text-muted mb-4">
+            {total} {etiquetaProyecto} con {activeFilter}
+          </p>
+        )}
+      </div>
+
       <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
         {visibleProjects.map((project) => (
           <ProjectCard key={project.id} project={project} variant="banner" />
         ))}
       </div>
-      {total === 0 && (
-        <p className="text-small text-muted">
-          No hay proyectos con ese filtro todavía.
-        </p>
-      )}
+      {/* Zona viva: siempre existe, el mensaje aparece adentro */}
+      <div aria-live="polite">
+        {total === 0 && (
+          <p className="text-small text-muted">
+            No hay proyectos con ese filtro todavía.
+          </p>
+        )}
+      </div>
     </section>
   );
 }
