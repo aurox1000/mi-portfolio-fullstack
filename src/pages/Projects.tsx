@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { projects } from "../data/Project";
-import ProjectCard from "../components/ProjectCard";
+import RoadmapRow from "../features/roadmap/RoadmapRow";
 
 // Cada filtro sabe qué tecnologías le corresponden.
 // "todos" con array vacío = no filtra nada.
@@ -75,11 +75,15 @@ export default function Projects() {
         )}
       </div>
 
-      <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
+      <ol role="list" className="border-b border-border">
         {visibleProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} variant="banner" />
+          <RoadmapRow
+            key={project.id}
+            project={project}
+            number={projects.indexOf(project) + 1}
+          />
         ))}
-      </div>
+      </ol>
       {/* Zona viva: siempre existe, el mensaje aparece adentro */}
       <div aria-live="polite">
         {total === 0 && (
