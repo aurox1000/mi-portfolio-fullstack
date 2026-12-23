@@ -4,12 +4,11 @@ export type Theme = "dark" | "light";
 
 const STORAGE_KEY = "theme";
 
-//oscuro por defecto; solo se respeta "light" si el usuario lo eligío antes.
+//oscuro por defecto; solo se respeta "light" si el usuario lo eligió antes.
 function getInitialTheme(): Theme {
   try {
     return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
   } catch {
-    //localStorage puede lanzar error en modo privado.
     return "dark";
   }
 }

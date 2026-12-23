@@ -2,8 +2,9 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import About from "./pages/About";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import Container from "./components/layout/Container";
 
 function App() {
   return (
@@ -13,12 +14,14 @@ function App() {
         <Navbar />
 
         {/* flex-1: "crece para ocupar el espacio que sobre" */}
-        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-7">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/about" element={<About />} />
-          </Routes>
+        <main className="flex-1">
+          <Container>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/about" element={<About />} />
+            </Routes>
+          </Container>
         </main>
 
         <Footer />
