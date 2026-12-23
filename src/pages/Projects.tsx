@@ -24,19 +24,22 @@ export default function Projects() {
       ? projects.filter((p) => p.tech.some((t) => active.tech.includes(t)))
       : projects;
 
+  const total = visibleProjects.length;
+  const etiquetaProyecto = total === 1 ? "proyecto" : "proyectos";
+
   return (
-    <section className="px-7 pt-8 pb-10">
-      <p className="font-mono text-[13px] tracking-[1px] text-accent mb-2">
+    <section className="pt-8 pb-10">
+      <p className="font-mono text-label tracking-[1px] text-accent mb-2">
         &gt; mis proyectos
       </p>
 
-      <h1 className="text-[32px] font-medium text-fg tracking-[-0.5px] mb-1.5">
+      <h1 className="text-title font-medium text-fg mb-1.5">
         Portafolio de trabajo<span className="text-accent">.</span>
       </h1>
 
-      <p className="text-sm text-muted mb-5.5">
-        {visibleProjects.length} proyectos full stack cubriendo backend,
-        frontend y móvil.
+      <p className="text-small text-muted mb-5.5">
+        {projects.length} proyectos full stack cubriendo backend, frontend y
+        móvil.
       </p>
 
       <div className="flex gap-2 flex-wrap mb-6">
@@ -54,15 +57,20 @@ export default function Projects() {
           </button>
         ))}
       </div>
-
+      {/*Contador: solo si hay un filtro elegido y ese filtro tiene resultados */}
+      {activeFilter !== "todos" && total > 0 && (
+        <p className="text-small text-muted mb-4">
+          {total} {etiquetaProyecto} con {activeFilter}
+        </p>
+      )}
       <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(190px,1fr))]">
         {visibleProjects.map((project) => (
           <ProjectCard key={project.id} project={project} variant="banner" />
         ))}
       </div>
-      {visibleProjects.length === 0 && (
-        <p className="text-sm text-muted">
-          No hay proyectos con eso filtro todavia.
+      {total === 0 && (
+        <p className="text-small text-muted">
+          No hay proyectos con ese filtro todavía.
         </p>
       )}
     </section>
