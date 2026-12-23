@@ -4,6 +4,7 @@ import { skills } from "../data/skills";
 import { projects } from "../data/Project";
 import ProjectCard from "../components/ProjectCard";
 import { useTypewriter } from "../hooks/useTypewriter";
+import TypedText from "../components/TypedText";
 
 export default function Home() {
   const { typed, done } = useTypewriter("whoami");
@@ -14,12 +15,8 @@ export default function Home() {
         <span className="text-accent">&gt;</span> {typed}
         {!done && <span className="animate-pulse">▌</span>}
       </p>
-      <h1
-        className={`font-mono font-stretch-110% text-display font-medium text-fg transition-all duration-500 motion-reduce:transition-none ${
-          done ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-        }`}
-      >
-        Vicente Cortes
+      <h1 className="font-mono font-stretch-110% text-display font-medium text-fg">
+        <TypedText text="Vicente Cortes" enabled={done} />
       </h1>
 
       <p className="text-lead text-fg-soft mt-3">

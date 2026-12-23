@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { projects } from "../data/Project";
 import RoadmapRow from "../features/roadmap/RoadmapRow";
+import TypedText from "../components/TypedText";
 
 /** Filtros de la página. Un filtro con `tech` vacío muestra todos los proyectos. */
 const filters = [
@@ -32,7 +33,7 @@ export default function Projects() {
       </p>
 
       <h1 className="font-mono font-stretch-110% text-3xl sm:text-title font-medium text-fg">
-        Lo que estoy construyendo
+        <TypedText text="Lo que estoy construyendo" />
       </h1>
 
       <p className="text-body text-muted mt-3 mb-8 max-w-prose">
