@@ -15,15 +15,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur-md">
       <Container className="flex items-center justify-between py-4">
-        <Link
-          to="/"
-          aria-label="Vicente Cortes, ir al inicio"
-          className="font-mono text-label text-fg"
-        >
-          <span className="sm:hidden">VC</span>
-          <span className="hidden sm:inline">Vicente Cortes</span>
+        <Link to="/" className="font-mono text-label text-fg">
+          <span aria-hidden="true" className="sm:hidden">
+            VC
+          </span>
+          <span className="sr-only sm:not-sr-only">Vicente Cortes</span>
         </Link>
-
         <div className="flex items-center gap-4 sm:gap-6">
           <nav
             aria-label="Principal"
@@ -35,9 +32,11 @@ export default function Navbar() {
                 to={link.to}
                 end={link.end}
                 className={({ isActive }) =>
-                  isActive
-                    ? "text-fg underline decoration-accent decoration-2 underline-offset-8"
-                    : "text-muted hover:text-fg-soft transition-colors"
+                  `whitespace-nowrap ${
+                    isActive
+                      ? "text-fg underline decoration-accent decoration-2 underline-offset-8"
+                      : "text-muted hover:text-fg-soft transition-colors"
+                  }`
                 }
               >
                 {link.label}
