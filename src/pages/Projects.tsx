@@ -31,14 +31,14 @@ export default function Projects() {
         <span className="text-accent">&gt;</span> proyectos
       </p>
 
-      <h1 className="font-mono font-stretch-110% text-title font-medium text-fg">
+      <h1 className="font-mono font-stretch-110% text-3xl sm:text-title font-medium text-fg">
         Lo que estoy construyendo
       </h1>
 
       <p className="text-body text-muted mt-3 mb-8 max-w-prose">
         {projects.length} proyectos full stack, en el orden en que los
-        construyo. Los que ya hice en empresa los reconstruyo desde cero
-        para poder mostrar el código.
+        construyo. Los que ya hice en empresa los reconstruyo desde cero para
+        poder mostrar el código.
       </p>
 
       <div
