@@ -5,34 +5,29 @@ import ProjectCard from "../components/ProjectCard";
 import { useTypewriter } from "../hooks/useTypewriter";
 
 export default function Home() {
-  const { typed, done } = useTypewriter("hola, soy");
+  const { typed, done } = useTypewriter("whoami");
 
   return (
     <section className="pt-14 pb-10">
-      <p className="font-mono text-label tracking-[1px] text-accent mb-3">
-        {/* Para lectores de pantalla: la frase completa, invisible en pantalla */}
-        <span className="sr-only">hola, soy</span>
-        {/* Lo visual: letra por letra + cursor. aria-hidden = el lector lo ignora */}
-        <span aria-hidden="true">
-          &gt; {typed}
-          {!done && <span className="animate-pulse">▌</span>}
-        </span>
+      <p aria-hidden="true" className="font-mono text-label text-fg-soft mb-3">
+        <span className="text-accent">&gt;</span> {typed}
+        {!done && <span className="animate-pulse">▌</span>}
       </p>
       <h1
-        className={`text-display font-medium text-fg transition-all duration-500 motion-reduce:transition-none ${
+        className={`font-mono font-stretch-110% text-display font-medium text-fg transition-all duration-500 motion-reduce:transition-none ${
           done ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        Vicente Cortes<span className="text-accent">.</span>
+        Vicente Cortes
       </h1>
 
       <p className="text-lead text-fg-soft mt-3">
-        Full Stack Developer Jr · 3 años de experiencia
+        Desarrollador Full Stack Jr con 3 años de experiencia
       </p>
 
       <p className="text-body text-muted mt-4 max-w-prose">
-        C# · Blazor · Laravel · React · Django. Construyo aplicaciones de
-        principio a fin, del backend a la interfaz.
+        Construyo aplicaciones de principio a fin, del backend a la interfaz,
+        con C#, Blazor, Laravel, React y Django.
       </p>
 
       <div className="flex gap-3 mt-7">
@@ -54,9 +49,9 @@ export default function Home() {
         */}
       </div>
       <div className="pb-4 mt-10">
-        <p className="font-mono text-label text-code mb-3.5">
-          // stack principal
-        </p>
+        <h2 className="font-mono text-label text-fg-soft mb-3.5">
+          Stack principal
+        </h2>
 
         <div className="flex flex-wrap gap-2">
           {skills
@@ -72,9 +67,9 @@ export default function Home() {
         </div>
       </div>
       <div className="pb-10 mt-8">
-        <p className="font-mono text-label text-code mb-3.5">
-          // proyectos destacados
-        </p>
+        <h2 className="font-mono text-label text-fg-soft mb-3.5">
+          Proyectos destacados
+        </h2>
 
         <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
           {projects
