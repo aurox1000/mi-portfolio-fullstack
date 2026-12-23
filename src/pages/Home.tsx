@@ -1,3 +1,4 @@
+import { yearsOfExperience } from "../data/experience";
 import TerminalPrompt from "../features/terminal/TerminalPrompt";
 import { skills } from "../data/skills";
 import { projects } from "../data/Project";
@@ -22,7 +23,8 @@ export default function Home() {
       </h1>
 
       <p className="text-lead text-fg-soft mt-3">
-        Desarrollador Full Stack Jr con 3 años de experiencia
+        Ingeniero de software full stack con {yearsOfExperience()} años de
+        experiencia
       </p>
 
       <p className="text-body text-muted mt-4 max-w-prose">
