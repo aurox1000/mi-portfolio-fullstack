@@ -17,9 +17,13 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="inline-flex size-9 items-center justify-center rounded-lg hover:text-accent-light transition-colors"
+              className="group inline-flex size-9 items-center justify-center rounded-lg hover:text-accent-light focus-visible:text-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors"
             >
-              <Icon size={17} />
+              <Icon
+                size={17}
+                aria-hidden="true"
+                className="transition-transform group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transition-none"
+              />
             </a>
           ))}
         </div>

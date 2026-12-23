@@ -22,9 +22,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Repositorio de ${project.title}`}
-              className="inline-flex size-7 items-center justify-center rounded-md hover:text-accent-light focus-visible:text-accent-light transition-colors"
+              className="group inline-flex size-7 items-center justify-center rounded-md hover:text-accent-light focus-visible:text-accent-light transition-colors"
             >
-              <IconBrandGithub size={15} />
+              <IconBrandGithub
+                size={15}
+                aria-hidden="true"
+                className="transition-transform group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transition-none"
+              />
             </a>
           )}
           {project.demoUrl && (
@@ -33,9 +37,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Demo de ${project.title}`}
-              className="inline-flex size-7 items-center justify-center rounded-md hover:text-accent-light focus-visible:text-accent-light transition-colors"
+              className="group inline-flex size-7 items-center justify-center rounded-md hover:text-accent-light focus-visible:text-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors"
             >
-              <IconExternalLink size={15} />
+              <IconExternalLink
+                size={15}
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 motion-reduce:transition-none"
+              />
             </a>
           )}
         </div>

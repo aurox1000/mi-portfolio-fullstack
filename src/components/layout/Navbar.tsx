@@ -50,9 +50,16 @@ export default function Navbar() {
             aria-label={
               isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
             }
-            className="size-7.5 rounded-lg bg-surface border border-border text-accent-light inline-flex items-center justify-center hover:bg-surface-hover transition-colors"
+            className="size-7.5 rounded-lg bg-surface border border-border text-accent-light inline-flex items-center justify-center hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {isDark ? <IconSun size={16} /> : <IconMoon size={16} />}
+            <span
+              aria-hidden="true"
+              className={`inline-flex transition-transform duration-500 ease-out motion-reduce:transition-none ${
+                isDark ? "rotate-0" : "rotate-360"
+              }`}
+            >
+              {isDark ? <IconSun size={16} /> : <IconMoon size={16} />}
+            </span>
           </button>
         </div>
       </Container>
