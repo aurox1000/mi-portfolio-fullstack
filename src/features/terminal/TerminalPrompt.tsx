@@ -1,6 +1,7 @@
 import { useId, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { runCommand, type OutputLine } from "./commands";
+import { useFlame } from "../cursor-flame/flameContext";
 
 const SUGGESTIONS = ["ayuda", "proyectos", "contacto"];
 
@@ -15,6 +16,7 @@ export default function TerminalPrompt() {
   const [history, setHistory] = useState<Entry[]>([]);
   const navigate = useNavigate();
   const inputId = useId();
+  const { trailEnabled, toggleTrail } = useFlame();
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,10 +39,23 @@ export default function TerminalPrompt() {
       return;
     }
 
-    setHistory((prev) => [
-      ...prev,
-      { id: crypto.randomUUID(), input, lines: result.lines },
-    ]);
+    if (result.type === "toggle-flame") {
+      toggleTrail();
+      addEntry(input, [
+        {
+          text: trailEnabled
+            ? "Estela del cursor desactivada. El clic conserva su efecto."
+            : "Estela del cursor activada.",
+        },
+      ]);
+      return;
+    }
+
+    addEntry(input, result.lines);
+  }
+
+  function addEntry(input: string, lines: OutputLine[]) {
+    setHistory((prev) => [...prev, { id: crypto.randomUUID(), input, lines }]);
   }
 
   return (

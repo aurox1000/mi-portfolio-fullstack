@@ -8,7 +8,8 @@ export interface OutputLine {
 export type CommandResult =
   | { type: "output"; lines: OutputLine[] }
   | { type: "navigate"; to: string }
-  | { type: "clear" };
+  | { type: "clear" }
+  | { type: "toggle-flame" };
 
 export interface Command {
   name: string;
@@ -43,6 +44,11 @@ export const commands: Command[] = [
       type: "output",
       lines: socials.map((s) => ({ text: s.label, href: s.href })),
     }),
+  },
+  {
+    name: "fuego",
+    description: "Enciende o apaga la estela del cursor",
+    run: () => ({ type: "toggle-flame" }),
   },
   {
     name: "limpiar",
