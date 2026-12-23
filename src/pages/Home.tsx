@@ -1,3 +1,4 @@
+import TerminalPrompt from "../features/terminal/TerminalPrompt";
 import { Link } from "react-router-dom";
 import { skills } from "../data/skills";
 import { projects } from "../data/Project";
@@ -29,6 +30,9 @@ export default function Home() {
         Construyo aplicaciones de principio a fin, del backend a la interfaz,
         con C#, Blazor, Laravel, React y Django.
       </p>
+      <div className="mt-8 max-w-prose">
+        <TerminalPrompt />
+      </div>
 
       <div className="flex gap-3 mt-7">
         <Link

@@ -13,6 +13,7 @@ export type CommandResult =
 export interface Command {
   name: string;
   description: string;
+  aliases?: string[];
   run: () => CommandResult;
 }
 
@@ -46,6 +47,7 @@ export const commands: Command[] = [
   {
     name: "limpiar",
     description: "Limpia la terminal",
+    aliases: ["clear", "cls"],
     run: () => ({ type: "clear" }),
   },
 ];
@@ -54,7 +56,9 @@ export function runCommand(input: string): CommandResult {
   const name = input.trim().toLowerCase();
   if (name === "") return { type: "output", lines: [] };
 
-  const command = commands.find((c) => c.name === name);
+  const command = commands.find(
+    (c) => c.name === name || c.aliases?.includes(name),
+  );
 
   if (!command) {
     return {
