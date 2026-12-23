@@ -2,6 +2,8 @@ import { useId, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { runCommand, type OutputLine } from "./commands";
 
+const SUGGESTIONS = ["ayuda", "proyectos", "contacto"];
+
 interface Entry {
   id: string;
   input: string;
@@ -17,9 +19,13 @@ export default function TerminalPrompt() {
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     setValue("");
-    if (value.trim() === "") return;
+    execute(value);
+  }
 
-    const result = runCommand(value);
+  function execute(input: string) {
+    if (input.trim() === "") return;
+
+    const result = runCommand(input);
 
     if (result.type === "clear") {
       setHistory([]);
@@ -33,7 +39,7 @@ export default function TerminalPrompt() {
 
     setHistory((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), input: value, lines: result.lines },
+      { id: crypto.randomUUID(), input, lines: result.lines },
     ]);
   }
 
@@ -89,6 +95,23 @@ export default function TerminalPrompt() {
           className="flex-1 bg-transparent text-fg caret-accent outline-none placeholder:text-muted"
         />
       </form>
+
+      <div
+        role="group"
+        aria-label="Comandos sugeridos"
+        className="mt-3 flex flex-wrap gap-2"
+      >
+        {SUGGESTIONS.map((name) => (
+          <button
+            key={name}
+            type="button"
+            onClick={() => execute(name)}
+            className="rounded-md border border-border px-2.5 py-1 text-muted hover:border-accent hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import TerminalPrompt from "../features/terminal/TerminalPrompt";
-import { Link } from "react-router-dom";
 import { skills } from "../data/skills";
 import { projects } from "../data/Project";
 import ProjectCard from "../components/ProjectCard";
@@ -33,25 +32,8 @@ export default function Home() {
       <div className="mt-8 max-w-prose">
         <TerminalPrompt />
       </div>
+      {/* TODO: botón "Descargar CV" cuando exista src/assets/cv.pdf */}
 
-      <div className="flex gap-3 mt-7">
-        <Link
-          to="/projects"
-          className="inline-block bg-accent text-on-accent rounded-lg px-5.5 py-2.75 text-sm font-medium hover:opacity-90 transition-opacity"
-        >
-          Ver Proyectos
-        </Link>
-        {/* TODO: descomentar cuando exista src/assets/cv.pdf
-            Requiere tambien: import cvUrl from "../assets/cv.pdf";
-        <a
-          href={cvUrl}
-          download="CV-Vicente-Cortes.pdf"
-          className="inline-block bg-surface border border-dim text-fg rounded-lg px-5.5 py-2.75 text-sm font-medium hover:bg-surface-hover transition-colors"
-        >
-          Descargar CV
-        </a>
-        */}
-      </div>
       <div className="pb-4 mt-10">
         <h2 className="font-mono text-label text-fg-soft mb-3.5">
           Stack principal
