@@ -43,6 +43,12 @@ export default function RoadmapRow({ project, number }: RoadmapRowProps) {
           {project.description}
         </p>
 
+        {project.builtAtWork && (
+          <p className="mt-2 font-mono text-label text-fg-soft">
+            ya lo hice en empresa
+          </p>
+        )}
+
         <ul
           role="list"
           aria-label="Tecnologías"

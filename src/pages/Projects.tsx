@@ -2,8 +2,7 @@ import { useState } from "react";
 import { projects } from "../data/Project";
 import RoadmapRow from "../features/roadmap/RoadmapRow";
 
-// Cada filtro sabe qué tecnologías le corresponden.
-// "todos" con array vacío = no filtra nada.
+/** Filtros de la página. Un filtro con `tech` vacío muestra todos los proyectos. */
 const filters = [
   { label: "todos", tech: [] as string[] },
   { label: "C# / Blazor", tech: ["C#", "Blazor"] },
@@ -18,7 +17,6 @@ export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("todos");
   const active = filters.find((f) => f.label === activeFilter);
 
-  // Estado derivado: se recalcula en cada render, no se guarda en useState
   const visibleProjects =
     active && active.tech.length > 0
       ? projects.filter((p) => p.tech.some((t) => active.tech.includes(t)))
@@ -28,18 +26,19 @@ export default function Projects() {
   const etiquetaProyecto = total === 1 ? "proyecto" : "proyectos";
 
   return (
-    <section className="pt-8 pb-10">
-      <p className="font-mono text-label tracking-[1px] text-accent mb-2">
-        &gt; mis proyectos
+    <section className="pt-14 pb-10">
+      <p aria-hidden="true" className="font-mono text-label text-fg-soft mb-3">
+        <span className="text-accent">&gt;</span> proyectos
       </p>
 
-      <h1 className="text-title font-medium text-fg mb-1.5">
-        Portafolio de trabajo<span className="text-accent">.</span>
+      <h1 className="font-mono font-stretch-110% text-title font-medium text-fg">
+        Lo que estoy construyendo
       </h1>
 
-      <p className="text-small text-muted mb-5.5">
-        {projects.length} proyectos full stack cubriendo backend, frontend y
-        móvil.
+      <p className="text-body text-muted mt-3 mb-8 max-w-prose">
+        {projects.length} proyectos full stack, en el orden en que los
+        construyo. Los que ya hice en empresa los reconstruyo desde cero
+        para poder mostrar el código.
       </p>
 
       <div
@@ -55,10 +54,10 @@ export default function Projects() {
               type="button"
               onClick={() => setActiveFilter(filter.label)}
               aria-pressed={isActive}
-              className={`font-mono text-xs rounded-md px-3.25 py-1.5 transition-colors ${
+              className={`rounded-md border px-2.5 py-1 font-mono text-label transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isActive
-                  ? "text-on-accent bg-accent"
-                  : "text-fg-soft bg-surface border border-border hover:bg-surface-hover"
+                  ? "border-accent bg-accent-bg text-accent-pale"
+                  : "border-border text-muted hover:border-accent hover:text-fg"
               }`}
             >
               {filter.label}
@@ -67,28 +66,30 @@ export default function Projects() {
         })}
       </div>
       <div aria-live="polite">
-        {/*Contador: solo si hay un filtro elegido y ese filtro tiene resultados */}
         {activeFilter !== "todos" && total > 0 && (
-          <p className="text-small text-muted mb-4">
+          <p className="font-mono text-label text-muted mb-2">
             {total} {etiquetaProyecto} con {activeFilter}
           </p>
         )}
       </div>
 
-      <ol role="list" className="border-b border-border">
-        {visibleProjects.map((project) => (
-          <RoadmapRow
-            key={project.id}
-            project={project}
-            number={projects.indexOf(project) + 1}
-          />
-        ))}
-      </ol>
-      {/* Zona viva: siempre existe, el mensaje aparece adentro */}
+      {total > 0 && (
+        <ol role="list" className="border-b border-border">
+          {visibleProjects.map((project) => (
+            <RoadmapRow
+              key={project.id}
+              project={project}
+              number={projects.indexOf(project) + 1}
+            />
+          ))}
+        </ol>
+      )}
+
+      {/* La región se monta vacía para que el lector de pantalla anuncie el mensaje al aparecer. */}
       <div aria-live="polite">
         {total === 0 && (
-          <p className="text-small text-muted">
-            No hay proyectos con ese filtro todavía.
+          <p className="border-t border-border pt-6 text-body text-muted">
+            Todavía no hay proyectos con {activeFilter}.
           </p>
         )}
       </div>

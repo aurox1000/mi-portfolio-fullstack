@@ -32,6 +32,8 @@ export interface Project {
   demoUrl?: string;
   image?: string;
   featured?: boolean;
+  /** Desarrollado antes en un entorno laboral; esta versión se reconstruye desde cero. */
+  builtAtWork?: boolean;
 }
 
 // El ": Project[]" le dice a TS que valide cada objeto contra el contrato.
@@ -54,6 +56,7 @@ export const projects: Project[] = [
     tech: ['C#', 'Blazor', 'Radzen', 'SQL Server', 'EF Core'],
     status: 'planeado',
     icon: IconPackage,
+    builtAtWork: true,
     featured: true,
   },
   {
@@ -63,6 +66,7 @@ export const projects: Project[] = [
     tech: ['Laravel', 'React', 'MySQL', 'Sanctum'],
     status: 'planeado',
     icon: IconClipboardCheck,
+    builtAtWork: true,
   },
   {
     id: 'matriz-habilidades',
@@ -71,6 +75,7 @@ export const projects: Project[] = [
     tech: ['Laravel', 'React', 'MySQL', 'Chart.js'],
     status: 'planeado',
     icon: IconChartRadar,
+    builtAtWork: true,
   },
   {
     id: 'ecommerce',
@@ -95,7 +100,8 @@ export const projects: Project[] = [
     description: 'Tenants, roles y subdominios dinámicos.',
     tech: ['Laravel', 'Vue', 'MySQL', 'Pinia', 'Sanctum'],
     status: 'planeado',
-    icon: IconBuildingCommunity
+    icon: IconBuildingCommunity,
+    builtAtWork: true,
   },
   {
     id: 'app-movil-flutter',
