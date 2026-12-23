@@ -1,0 +1,48 @@
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [main] # merge a main → construye y publica
+  pull_request:
+    branches: [main] # PR hacia main → solo verifica que compile
+  workflow_dispatch: # botón para correrlo a mano
+
+# Mínimo privilegio: por defecto solo puede LEER el repo
+permissions:
+  contents: read
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci # instala exactamente lo del package-lock.json
+      - run: npm run lint # puerta 1
+      - run: npm run build # puerta 2: tsc + vite
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build # solo si build terminó bien
+    if: github.event_name != 'pull_request' # en los PR no publica
+    runs-on: ubuntu-latest            
+    # Solo los deploys hacen fila: si hay dos merges seguidos, se publican en orden
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+  
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
